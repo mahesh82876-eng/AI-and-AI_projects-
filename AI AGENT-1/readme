@@ -1,88 +1,202 @@
-# LinkedIn AI Agent
+# 🤖 LinkedIn AI Agent
 
-## 1. Project Overview
+<p align="center">
+  <b>A Python-powered AI agent built with Ollama and custom tools.</b>
+  <br>
+  Exploring the fundamentals of AI agent engineering through LLM integration, tool calling, and autonomous function execution.
+</p>
 
-This project is a Python-based LinkedIn AI Agent built to explore the fundamentals of AI agent development using Large Language Models (LLMs) and custom Python tools.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/LLM-Ollama-black?logo=ollama" />
+  <img src="https://img.shields.io/badge/AI%20Agent-Tool%20Calling-purple" />
+  <img src="https://img.shields.io/badge/Status-Completed-success" />
+</p>
 
-The agent acts as a conversational assistant that can understand user requests, process text, and execute registered tools to perform specific tasks.
+---
 
-The primary focus of this project was to understand how an AI agent works internally, particularly how an LLM interacts with external Python functions through tool calling.
+## 📌 About The Project
 
-## 2. Features
+The **LinkedIn AI Agent** is my first code-based AI agent, developed using Python and locally running Large Language Models through Ollama.
 
-- **LLM Integration:** Connects to a locally running LLM using Ollama.
-- **Conversational Interaction:** Accepts user inputs and generates AI-powered responses.
-- **Custom Tool Development:** Implements independent Python functions for text analysis.
-- **Tool Registry:** Maintains and manages available tools.
-- **Tool Execution:** Allows the agent to identify and execute appropriate tools.
-- **Text Analysis:** Calculates word count, character count, and average word length.
+The project focuses on understanding how AI agents work internally, particularly how an LLM interprets user requests, identifies suitable tools, executes Python functions, and generates responses.
 
-## 3. Technologies Used
+Rather than relying entirely on pre-built agent frameworks, this project implements the fundamental agent execution logic using custom Python code.
 
-- Python
-- Ollama
-- Large Language Models (LLMs)
-- Custom Python Functions
-- JSON-based Tool Schemas
+## ✨ Features
 
-## 4. Project Structure
+| Feature | Description |
+|---|---|
+| 🧠 LLM Integration | Connects to locally running LLMs using Ollama. |
+| 💬 Conversational Interface | Accepts user requests and generates responses. |
+| 🔧 Custom Tools | Executes custom Python functions. |
+| 📦 Tool Registry | Registers and manages available tools. |
+| ⚙️ Tool Execution | Identifies and executes requested functions. |
+| 📝 Text Analysis | Performs word, character, and average word-length analysis. |
+
+## 🏗️ Agent Architecture
+
+The agent follows a tool-calling execution cycle:
+
+```mermaid
+flowchart TD
+    A["User Input"] --> B["AI Agent"]
+    B --> C["LLM - Ollama"]
+    C --> D{"Tool Required?"}
+    D -->|Yes| E["Tool Registry"]
+    E --> F["Execute Python Function"]
+    F --> G["Return Tool Result"]
+    G --> C
+    D -->|No| H["Generate Final Response"]
+    C --> H
+    H --> I["User"]
+```
+
+## 🛠️ Tech Stack
+
+<p>
+  <img src="https://skillicons.dev/icons?i=python,vscode,git,github" />
+</p>
+
+- **Language:** Python
+- **LLM Runtime:** Ollama
+- **AI:** Large Language Models
+- **Tool Integration:** Custom Python Functions
+- **Tool Management:** JSON-based Tool Schemas
+
+## 📂 Project Structure
 
 ```text
 AI-Agent/
 │
-├── main.py
-├── text_tools.py
-├── tool_registry.py
-└── README.md
+├── main.py              # Main agent logic and execution loop
+│
+├── text_tools.py        # Custom text-processing functions
+│
+├── tool_registry.py     # Tool registration and execution
+│
+└── README.md            # Project documentation
 ```
 
-| File | Description |
-|---|---|
-| `main.py` | Main agent logic and execution loop |
-| `text_tools.py` | Contains custom text-processing tools |
-| `tool_registry.py` | Registers and manages available tools |
-| `README.md` | Project documentation |
+## 🔧 Available Tools
 
-## 5. How It Works
-
-1. The user provides a request to the AI agent.
-2. The agent sends the request to the LLM.
-3. The LLM determines whether a tool is required.
-4. The agent identifies the requested tool.
-5. The tool registry finds the corresponding Python function.
-6. The function executes and returns its result.
-7. The result is passed back into the agent.
-8. The agent generates a final response for the user.
-
-## 6. Available Tools
+The agent currently supports the following custom tools:
 
 | Tool | Functionality |
 |---|---|
-| `get_word_count` | Calculates the number of words |
-| `get_character_count` | Calculates the number of characters |
-| `get_average_word_length` | Calculates average word length |
+| `get_word_count` | Calculates the total number of words. |
+| `get_character_count` | Calculates the total number of characters. |
+| `get_average_word_length` | Calculates the average length of words. |
 
-## 7. Learning Objectives
+## ⚙️ Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd AI-Agent
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+**Windows:**
+```bash
+.venv\Scripts\activate
+```
+
+**Linux / macOS:**
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+Install the required Python packages used in the project:
+
+```bash
+pip install ollama python-dotenv
+```
+
+### 4. Set up Ollama
+
+Download and install Ollama from:
+
+https://ollama.com/
+
+Pull a model that is available in your Ollama installation:
+
+```bash
+ollama pull llama3.2:3b
+```
+
+Make sure Ollama is running before starting the agent.
+
+### 5. Run the agent
+
+```bash
+python main.py
+```
+
+## 📸 Project Screenshots
+
+Add screenshots of your agent's execution here.
+
+<p align="center">
+  <i>Example: Add your terminal screenshots showing agent interaction and tool execution.</i>
+</p>
+
+<!-- Replace the paths below with your actual screenshots -->
+
+<!--
+<p align="center">
+  <img src="screenshots/agent_execution.png" width="80%" alt="Agent execution"/>
+</p>
+-->
+
+## 🎯 Learning Objectives
 
 This project helped me understand:
 
 - How LLMs interact with Python applications.
-- How to build an AI agent execution loop.
-- How function calling works.
-- How to create custom tools.
-- How to design a tool registry.
-- How an AI agent selects and executes tools.
+- How AI agent execution loops work.
+- How tool calling works.
+- How to create and register custom Python tools.
+- How an agent identifies and executes functions.
+- How to build an agent without depending entirely on pre-built frameworks.
 
-## 8. Future Scope
+## 🚀 Future Scope
 
-This is the first version of my code-based AI agent development journey. More advanced capabilities such as memory, planning, RAG, multi-agent collaboration, and automation will be explored in future projects.
+This is Version 1.0 of my AI agent development journey.
 
-The goal is to progressively develop more advanced AI agents while strengthening the fundamentals of agent engineering.
+Instead of adding every advanced capability into one project, I plan to progressively explore more advanced concepts through separate AI agent projects.
+
+Some areas I aim to explore:
+
+- Short-term and long-term memory.
+- Advanced tool calling.
+- Planning and reasoning.
+- RAG integration.
+- Multi-agent systems.
+- Agent workflow orchestration.
+
+## 👨‍💻 Author
+
+**Mahesh**
+
+Computer Science Engineering | AI & ML
+
+Interested in AI Engineering, Machine Learning, LLMs, and Autonomous AI Agents.
 
 ---
 
-**Project Status:** Completed
-
-**Version:** 1.0
-
-**Category:** AI Agent Development
+<p align="center">
+  <b>First AI Agent Project | Version 1.0</b>
+  <br>
+  <i>Learn by building. Improve with every agent. 🚀</i>
+</p>
